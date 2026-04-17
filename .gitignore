@@ -1,0 +1,39 @@
+# Environment variables - NEVER commit this
+.env
+.env.local
+.env*.local
+
+# Claude Code internals
+.claude/
+.playwright-mcp/
+skills-lock.json
+
+# Debug & development screenshots (root level only)
+/car-*.png
+/countdown*.png
+/couple-*.png
+/couple-*.jpeg
+/demo-*.png
+/events-*.png
+/gsap-*.png
+/hero-*.png
+/my-*.png
+/polaroid-*.png
+/venue-*.png
+/venue-*.jpeg
+
+# Recordings & WhatsApp media (root level)
+/Recording*.mp4
+/WhatsApp*.mp4
+/WhatsApp*.jpeg
+
+# Framer export (backup copy - not the actual site)
+html code
+
+# Cloned plugin repo (not part of the website)
+gsap-skills/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sai &amp; Preetika · Wedding Invitation · 29 April 2026</title>
+  <meta name="description" content="Join us to celebrate the wedding of Sai & Preetika on 29th April 2026 at Surya Lawns, Nanded.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Cormorant+Infant:wght@400;500&family=Cormorant+Upright:wght@300;400;500;600&family=Aboreto&family=Gotu&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- GSAP + ScrollTrigger (used for scroll-driven car animation) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F3ECBA;
+      --cream-80: rgba(243,236,186,0.80);
+      --cream-50: rgba(243,236,186,0.50);
+      --cream-20: rgba(243,236,186,0.20);
+      --cream-10: rgba(243,236,186,0.10);
+      --teal: #45A086;
+      --lavender: #E6D3FF;
+      --bg-dark: #0d0a05;
+      --bg-mid: #141008;
+      --divider: rgba(243,236,186,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-dark);
+      color: var(--cream);
+      font-family: 'Cormorant', serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================
+       MUSIC BUTTON
+    ============================ */
+    #musicBtn {
+      position: fixed; top: 16px; right: 16px; z-index: 1000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(248,104,0,0.92); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform .2s, background .2s;
+    }
+    #musicBtn:hover { transform: scale(1.08); }
+    #musicBtn .pause-icon { display: none; }
+    #musicBtn.playing .play-icon  { display: none; }
+    #musicBtn.playing .pause-icon { display: block; }
+
+    /* ============================
+       HERO SECTION
+    ============================ */
+    .hero {
+      position: relative;
+      width: 100%; height: 100svh; min-height: 600px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Palace background — show road at bottom, sky at top */
+    .hero-palace {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      /*
+        50% centres the image so the full palace is visible with
+        sky above and courtyard/road at the bottom for the car.
+      */
+      object-position: center 56%;
+    }
+
+    /* Gradient overlays — keep top subtle, let road breathe at bottom */
+    .hero-shade-top {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(8,5,2,0.30) 0%,     /* subtle top vignette for names readability */
+        rgba(8,5,2,0.0)  25%,    /* centre fully transparent — palace shines through */
+        rgba(8,5,2,0.05) 70%,    /* barely any darkening at courtyard level */
+        rgba(8,5,2,0.25) 100%    /* light bottom vignette — courtyard stays visible */
+      );
+    }
+
+    /* The vintage car — sits on the road, drives in from the left */
+    .hero-car {
+      position: absolute;
+      bottom: 5%;      /* car at hedge level — mirrors the reference where hedges flank the car */
+      left: 50%;
+      width: 520px;
+      max-width: 95vw;
+      z-index: 3;
+      /*
+        Default/resting transform = centered (translateX(-50%)).
+        This is what the browser reverts to when we remove the CSS animation,
+        so GSAP inherits the correct parked position without any snap.
+      */
+      transform: translateX(-50%);
+      /* fill-mode: both → applies `from` during delay, keeps `to` after done */
+      animation: carDriveIn 2.2s ease-in-out 0.3s both;
+      pointer-events: none;
+    }
+
+    /*
+      FIXED: pure horizontal entry — translateX only, no translateY/scale.
+      Car slides in from the left along the road and parks at centre-bottom.
+    */
+    @keyframes carDriveIn {
+      from { transform: translateX(calc(-50% - 110vw)); }   /* starts well off-screen left */
+      to   { transform: translateX(-50%); }                 /* rests centred               */
+    }
+
+    @media (max-width: 768px) {
+      .hero-car {
+        width: 380px;
+        /* same animation — responsive because we use vw-based offset */
+      }
+    }
+
+    /* Names — absolutely positioned in upper-center of hero, above the car */
+    .hero-names {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      width: 90%;
+      padding: 0 20px;
+    }
+
+    .hero-groom {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(60px, 13vw, 120px);
+      font-weight: 400; color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: -0.01em; line-height: 0.85;
+      opacity: 0;
+      transform: translateY(400px) rotate(12deg);
+      animation: nameIn 1.3s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+    }
+    .hero-weds {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(14px, 3.5vw, 28px);
+      font-weight: 400; color: var(--cream-80);
+      letter-spacing: 0.5em; text-transform: uppercase;
+      margin: 8px 0;
+      opacity: 0;
+      transform: translateY(400px) rotate(15deg);
+      animation: nameIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.75s forwards;
+    }
+    .hero-bride {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(60px, 13vw, 120px);
+      font-weight: 400; color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: -0.01em; line-height: 0.85;
+      opacity: 0;
+      transform: translateY(400px) rotate(-10deg);
+      animation: nameIn 1.3s cubic-bezier(0.16,1,0.3,1) 1.0s forwards;
+    }
+
+    @keyframes nameIn {
+      to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+
+    /* Scroll hint */
+    .scroll-cue {
+      position: absolute; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0;
+      animation: fadeIn 1s ease 2.5s forwards;
+    }
+    .scroll-cue span {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream-50);
+    }
+    .scroll-cue-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--cream-50), transparent);
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+
+    /* ============================
+       GREEN SECTION
+       (invite + events share the tall teal-green background)
+    ============================ */
+    .green-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .green-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* ---------- INVITE ---------- */
+    .invite-inner {
+      position: relative; z-index: 2;
+      max-width: 540px; margin: 0 auto;
+      padding: 80px 28px 40px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+    }
+
+    .mantra {
+      font-family: 'Gotu', sans-serif;
+      font-size: 16px; color: #fff9e0;
+      letter-spacing: 0.08em; margin-bottom: 16px;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .ganesha-img { width: 110px; margin-bottom: 32px; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4)); }
+
+    .invite-text {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(18px, 4.5vw, 30px);
+      font-weight: 600;
+      color: #fff9e0;
+      letter-spacing: -0.01em; line-height: 1.5;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .orn {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px auto; width: 100%; max-width: 260px;
+      color: var(--cream-50);
+    }
+    .orn::before, .orn::after {
+      content: ''; flex: 1; height: 1px; background: var(--divider);
+    }
+
+    .rule { width: 56px; height: 1px; background: var(--divider); margin: 32px auto; }
+
+    .invite-word {
+      font-family: 'Cormorant Infant', serif;
+      font-size: clamp(72px, 20vw, 120px);
+      color: #fff9e0; line-height: 0.72;
+      letter-spacing: -0.02em; margin: 6px 0;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .invite-sub {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(16px, 4vw, 23px);
+      font-weight: 500;
+      color: #fff9e0;
+      letter-spacing: -0.01em; line-height: 1.45;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    .couple-name-block {
+      display: flex; flex-direction: column;
+      align-items: center; margin: 16px 0 8px;
+      line-height: 1;
+    }
+    .c-name {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(72px, 20vw, 150px);
+      font-weight: 600;
+      color: #fff9e0; line-height: 1.05;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.35);
+    }
+    .c-amp {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(60px, 15vw, 120px);
+      color: var(--cream-80); line-height: 1; margin: -8px 0;
+    }
+
+    .invite-names {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(18px, 4.5vw, 26px);
+      font-weight: 700;
+      color: #fff9e0;
+      letter-spacing: 0.01em; line-height: 1.4;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .orn-amp {
+      font-family: 'Cormorant Infant', serif;
+      font-size: clamp(40px, 10vw, 64px);
+      color: #fff9e0;
+      line-height: 1;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+    .parents-block {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px;
+      margin-top: 4px;
+    }
+    .parents-amp {
+      font-family: 'Cormorant Infant', serif;
+      font-size: clamp(36px, 9vw, 56px);
+      color: #fff9e0;
+      line-height: 1;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+    .bride-of {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(15px, 3.5vw, 20px);
+      font-weight: 500;
+      color: #fff9e0;
+      letter-spacing: 0.01em; line-height: 1.6;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .bride-of-label {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(11px, 2.5vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,249,224,0.75);
+    }
+
+    /* ============================
+       COUNTDOWN SECTION
+    ============================ */
+    .countdown-section {
+      position: relative;
+      width: 100%;
+      padding: 78px 24px 86px;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    /* Faint diamond grid overlay */
+    .countdown-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='30' y='2' width='40' height='40' rx='2' fill='none' stroke='%23c9a84c' stroke-width='0.8' transform='rotate(45 30 30)'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .countdown-eyebrow {
+      font-family: 'Cormorant', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.46em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .countdown-title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(30px, 6.5vw, 52px);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .countdown-date-display {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(12px, 2.2vw, 15px);
+      letter-spacing: 0.28em;
+      color: rgba(243,236,186,0.48);
+      text-transform: uppercase;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .countdown-rule {
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(69,160,134,0.6), transparent);
+      margin: 0 auto 48px;
+      position: relative;
+    }
+
+    .countdown-blocks {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+
+    .countdown-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 clamp(8px, 2.5vw, 20px);
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(52px, 11vw, 96px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      min-width: clamp(72px, 14vw, 118px);
+      text-align: center;
+      position: relative;
+      padding: 18px 10px 14px;
+      border: 1px solid rgba(201,168,76,0.28);
+      border-top: 2px solid var(--teal);
+      transition: color 0.18s ease, text-shadow 0.18s ease;
+    }
+
+    /* Top-left & bottom-right corner gems */
+    .countdown-num::before,
+    .countdown-num::after {
+      content: '◆';
+      position: absolute;
+      font-size: 6px;
+      color: var(--teal);
+      opacity: 0.7;
+    }
+    .countdown-num::before { top: -1px; left: -1px; transform: translate(-50%,-50%); }
+    .countdown-num::after  { bottom: -1px; right: -1px; transform: translate(50%,50%); }
+
+    /* Flash gold on every tick */
+    .countdown-num.tick {
+      color: #d4a840;
+      text-shadow: 0 0 24px rgba(212,168,64,0.55);
+    }
+
+    .countdown-label {
+      font-family: 'Cormorant', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(243,236,186,0.38);
+      margin-top: 12px;
+    }
+
+    .countdown-sep {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(36px, 7vw, 64px);
+      color: rgba(69,160,134,0.35);
+      line-height: 1;
+      padding: 22px 0 0;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    @media (max-width: 420px) {
+      .countdown-block { padding: 0 5px; }
+      .countdown-num { padding: 14px 6px 10px; }
+    }
+
+    /* ---------- EVENTS ---------- */
+    .events-inner {
+      position: relative; z-index: 2;
+      padding: 20px 20px 80px;
+    }
+
+    /* ============================
+       EVENT CARDS
+       — oval card with cream interior, text inside, flowers on top
+    ============================ */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 56px 40px;
+      max-width: 580px;
+      margin: 0 auto;
+      padding-top: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .events-grid {
+        gap: 64px 60px;
+        max-width: 640px;
+      }
+    }
+
+    /*
+      EVENT CARD — matches reference:
+        • Tall oval with cream gradient interior + gold ornamental border frame
+        • Flower bouquet top-RIGHT + smaller bouquet bottom-LEFT (both outside oval)
+        • Large event name centred inside, thin rule, italic date/venue, link
+    */
+
+    /* Extra space on all sides for flowers that bleed outside the oval */
+    .event-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 30px 38px;   /* top = room for top flower, sides = room for side flowers */
+      opacity: 0; transform: translateY(60px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .event-card.vis { opacity: 1; transform: translateY(0); }
+    .event-card:nth-child(2) { transition-delay: 0.18s; }
+    .event-card:nth-child(3) { transition-delay: 0.36s; }
+    .event-card:nth-child(4) { transition-delay: 0.54s; }
+
+    /* ── Flower: top-right corner ── */
+    .card-flower-tr {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 100px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.22));
+      transform: rotate(8deg);
+    }
+
+    /* ── Flower: bottom-left corner (mirror, smaller) ── */
+    .card-flower-bl {
+      position: absolute;
+      bottom: 16px;
+      left: 4px;
+      width: 80px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.20));
+      transform: rotate(-170deg) scaleX(-1);
+    }
+
+    /* ── The oval card ── */
+    .card-oval {
+      position: relative;
+      width: 220px;
+      height: 310px;
+      border-radius: 110px;
+      /*
+        Interior: creamy ivory centre fading to warm gold at edges,
+        matching the reference's sunlit parchment look.
+      */
+      background:
+        radial-gradient(ellipse at 50% 38%,
+          #fdfae8 0%,
+          #f3ecc0 30%,
+          #e5d98e 65%,
+          #cfc472 100%
+        );
+      /*
+        Border layers (outside → in):
+          1. Outer teal glow ring
+          2. Gold/brass accent ring
+          3. Softer teal ring
+          4. Inset top-highlight for 3D depth
+          5. Drop shadow
+      */
+      box-shadow:
+        0 0 0 1.5px #45a086,
+        0 0 0 4px  #c9a84c,
+        0 0 0 7px  rgba(69,160,134,0.35),
+        inset 0 3px 14px rgba(255,255,255,0.60),
+        inset 0 -4px 12px rgba(180,160,60,0.20),
+        0 20px 50px rgba(0,0,0,0.40);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px 26px;
+      text-align: center;
+      transition: transform 0.38s ease, box-shadow 0.38s ease;
+    }
+    .card-oval:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow:
+        0 0 0 1.5px #45a086,
+        0 0 0 4px  #c9a84c,
+        0 0 0 7px  rgba(69,160,134,0.5),
+        inset 0 3px 14px rgba(255,255,255,0.60),
+        inset 0 -4px 12px rgba(180,160,60,0.20),
+        0 30px 65px rgba(0,0,0,0.48);
+    }
+
+    /*
+      Gold ornamental border frame image sits as an overlay on top of the
+      cream background — keeps the wicker/cane texture from the original template
+    */
+    .card-border-overlay {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: fill;
+      border-radius: inherit;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    /* ── Inner text stack ── */
+    .card-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Event title — large, uppercase, centred */
+    .ev-name {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(16px, 4vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #1a3525;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    /* Thin ornamental divider */
+    .card-inner-rule {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #2a6e52, transparent);
+      margin: 5px 0;
+    }
+
+    /* Date — italic serif */
+    .ev-date {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(12px, 3vw, 14px);
+      font-style: italic;
+      font-weight: 500;
+      color: #2a4a3a;
+      line-height: 1.5;
+    }
+
+    /* Time */
+    .ev-time {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(12px, 3vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #1a3525;
+    }
+
+    /* Venue */
+    .ev-venue {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(11px, 2.8vw, 13px);
+      font-weight: 500;
+      color: #2a4a3a;
+      line-height: 1.35;
+    }
+
+    /* "See the route" link */
+    .ev-link {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(11px, 2.8vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #1a3525;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 5px;
+      transition: color .2s, letter-spacing .2s;
+    }
+    .ev-link:hover { color: #0d1f15; letter-spacing: 0.10em; }
+
+    @media (max-width: 480px) {
+      .events-inner    { padding: 20px 8px 80px; }
+      .events-grid     { gap: 40px 10px; }
+      .card-oval       { width: 148px; height: 214px; border-radius: 74px; padding: 20px 12px 18px; }
+      .card-flower-tr  { width: 68px; top: 2px; right: -4px; }
+      .card-flower-bl  { width: 54px; bottom: 8px; left: -4px; }
+      .ev-name         { font-size: 14px; letter-spacing: 0.10em; }
+      .ev-date         { font-size: 11px; }
+      .ev-time         { font-size: 11px; }
+      .ev-venue        { font-size: 10.5px; }
+      .ev-link         { font-size: 10.5px; }
+      .event-card      { padding: 36px 16px 24px; }
+    }
+
+    @media (max-width: 360px) {
+      .events-grid     { gap: 36px 8px; }
+      .card-oval       { width: 136px; height: 196px; border-radius: 68px; padding: 18px 10px 16px; }
+      .card-flower-tr  { width: 58px; }
+      .card-flower-bl  { width: 46px; }
+      .ev-name         { font-size: 12px; letter-spacing: 0.08em; }
+      .ev-date         { font-size: 10px; }
+      .ev-time         { font-size: 10px; }
+      .ev-venue        { font-size: 9.5px; }
+      .ev-link         { font-size: 9.5px; }
+    }
+
+
+    /* ============================
+       VENUE / MAP
+    ============================ */
+    .venue-section {
+      background: var(--bg-dark);
+      padding: 80px 24px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+    }
+
+    .sec-label {
+      font-family: 'Cormorant', serif; font-size: 11px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream-50); margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(34px, 8vw, 58px);
+      color: var(--cream); line-height: 1.05; font-style: italic;
+    }
+
+    .venue-addr {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(15px, 3.5vw, 20px);
+      color: var(--cream-50); line-height: 1.7;
+      margin: 12px 0 36px;
+    }
+
+    .venue-img-wrap {
+      width: 100%; max-width: 380px;
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+      margin-bottom: 28px;
+    }
+    .venue-img-wrap img { width: 100%; height: auto; }
+
+    .map-btn {
+      font-family: 'Cormorant', serif; font-size: 16px;
+      letter-spacing: 0.06em; color: var(--cream);
+      border: 1px solid var(--divider); padding: 12px 30px;
+      border-radius: 6px; transition: all .3s;
+    }
+    .map-btn:hover { background: var(--cream); color: var(--bg-dark); }
+
+
+    /* ============================
+       COUPLE SECTION — full-viewport dusty-rose damask
+    ============================ */
+    .couple-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding: 110px 24px 120px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      gap: 30px;
+      overflow: hidden;
+      /* Rich layered rose — bright petal centre, deeper edges */
+      background:
+        radial-gradient(ellipse 120% 50% at 50%   0%, rgba(160,60,95,0.35)  0%, transparent 65%),
+        radial-gradient(ellipse 120% 50% at 50% 100%, rgba(140,40,75,0.32)  0%, transparent 65%),
+        radial-gradient(ellipse 180% 90% at 50%  50%, #edc8d4 0%, #d8a8bc 45%, #c08898 100%);
+    }
+
+    /* ── Damask tile: ornate baroque floral medallion ── */
+    .couple-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      z-index: 0; pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='160' height='160'%3E%3Cg fill='%237a2040'%3E%3C!-- 8-petal centre flower --%3E%3Cpath d='M80 46 C83 56 90 60 80 80 C70 60 77 56 80 46Z'/%3E%3Cpath d='M80 114 C83 104 90 100 80 80 C70 100 77 104 80 114Z'/%3E%3Cpath d='M46 80 C56 83 60 90 80 80 C60 70 56 77 46 80Z'/%3E%3Cpath d='M114 80 C104 83 100 90 80 80 C100 70 104 77 114 80Z'/%3E%3Cpath d='M57 57 C63 66 70 70 80 80 C70 70 66 63 57 57Z'/%3E%3Cpath d='M103 57 C97 66 90 70 80 80 C90 70 94 63 103 57Z'/%3E%3Cpath d='M57 103 C63 94 70 90 80 80 C70 90 66 97 57 103Z'/%3E%3Cpath d='M103 103 C97 94 90 90 80 80 C90 90 94 97 103 103Z'/%3E%3Ccircle cx='80' cy='80' r='6'/%3E%3C!-- 4 leaf pairs between petals --%3E%3Cellipse cx='80' cy='34' rx='4' ry='9' /%3E%3Cellipse cx='80' cy='126' rx='4' ry='9'/%3E%3Cellipse cx='34' cy='80' rx='9' ry='4'/%3E%3Cellipse cx='126' cy='80' rx='9' ry='4'/%3E%3C!-- corner quarter-flowers --%3E%3Cpath d='M0 0 C5 8 12 10 0 20 C-12 10 -5 8 0 0Z' transform='rotate(45 0 0)'/%3E%3Cpath d='M160 0 C165 8 172 10 160 20 C148 10 155 8 160 0Z' transform='rotate(135 160 0)'/%3E%3Cpath d='M0 160 C5 168 12 170 0 180 C-12 170 -5 168 0 160Z' transform='rotate(-45 0 160)'/%3E%3Cpath d='M160 160 C165 168 172 170 160 180 C148 170 155 168 160 160Z' transform='rotate(-135 160 160)'/%3E%3C!-- mid-edge half-buds --%3E%3Cellipse cx='80' cy='0'   rx='5' ry='10'/%3E%3Cellipse cx='80' cy='160' rx='5' ry='10'/%3E%3Cellipse cx='0'   cy='80' rx='10' ry='5'/%3E%3Cellipse cx='160' cy='80' rx='10' ry='5'/%3E%3C!-- diagonal dot accents --%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='120' cy='120' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* edge vignette — darkens top/bottom for depth */
+    .couple-section::after {
+      content: '';
+      position: absolute; inset: 0;
+      z-index: 0; pointer-events: none;
+      background:
+        linear-gradient(to bottom,
+          rgba(100,30,55,0.18) 0%,
+          transparent 18%,
+          transparent 82%,
+          rgba(100,30,55,0.18) 100%);
+    }
+
+    /* All content above the texture */
+    .couple-section > * { position: relative; z-index: 1; }
+
+    /* "MEET THE" label */
+    .couple-label {
+      font-family: 'Cormorant', serif;
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(30, 5, 18, 0.85);
+      margin-bottom: -12px;
+      text-shadow: 0 1px 4px rgba(255,210,225,0.5);
+    }
+
+    /* "BRIDE AND GROOM" */
+    .couple-heading {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(52px, 13vw, 106px);
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: #150208;
+      font-style: normal;
+      text-shadow: 0 2px 8px rgba(255,210,225,0.4);
+    }
+
+    .couple-rule {
+      width: 52px; height: 1.5px;
+      background: rgba(100,30,55,0.4);
+      margin: 4px 0;
+    }
+
+    .couple-msg {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(17px, 3vw, 20px);
+      font-style: normal;
+      font-weight: 500;
+      color: rgba(18, 3, 12, 0.95);
+      line-height: 1.85;
+      max-width: 540px;
+      text-shadow: 0 1px 6px rgba(255, 210, 225, 0.6);
+    }
+
+    /* Couple photo — tall portrait with white border ring */
+    .couple-photo {
+      width: 230px;
+      aspect-ratio: 3/4;
+      border-radius: 115px 115px 14px 14px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 5px rgba(255,255,255,0.50),
+        0 0 0 8px rgba(120,40,65,0.22),
+        0 24px 60px rgba(80,20,45,0.40);
+      margin-top: 6px;
+    }
+    .couple-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+
+    @media (min-width: 700px) {
+      .couple-photo { width: 270px; }
+    }
+
+
+    /* ============================
+       PHOTO GALLERY
+    ============================ */
+    /* ============================
+       POLAROID GALLERY
+    ============================ */
+    .polaroid-section {
+      position: relative;
+      background: #0d0a05;
+      padding: 86px 20px 110px;
+      overflow: hidden;
+    }
+
+    /* Film-grain noise overlay */
+    .polaroid-noise {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    .polaroid-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative; z-index: 2;
+    }
+
+    /* Scattered flex grid */
+    .polaroid-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px 24px;
+      max-width: 980px;
+      margin: 0 auto;
+      justify-content: center;
+      align-items: center;
+      position: relative; z-index: 2;
+    }
+
+    /* The polaroid card */
+    .polaroid-card {
+      background: #fffdf5;
+      padding: 12px 12px 52px;
+      width: 186px;
+      cursor: pointer;
+      position: relative;
+      will-change: transform;
+      box-shadow:
+        0 2px 6px rgba(0,0,0,0.25),
+        0 14px 44px rgba(0,0,0,0.5),
+        0 28px 70px rgba(0,0,0,0.28);
+      /* Small red washi tape strip on top */
+    }
+
+    /* Tape strip decoration */
+    .polaroid-card::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 48px; height: 20px;
+      background: rgba(201,168,76,0.55);
+      backdrop-filter: blur(2px);
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #d4cabb;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      filter: sepia(10%) saturate(0.92) contrast(1.03) brightness(0.97);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    .polaroid-card:hover .polaroid-img-wrap img {
+      filter: sepia(0%) saturate(1.12) contrast(1.06) brightness(1.02);
+      transform: scale(1.05);
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      font-weight: 600;
+      color: #2e2218;
+      text-align: center;
+      position: absolute;
+      bottom: 10px;
+      left: 0; right: 0;
+      padding: 0 10px;
+      line-height: 1.2;
+    }
+
+    .polaroid-hint {
+      text-align: center;
+      font-family: 'Cormorant', serif;
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(243,236,186,0.16);
+      margin-top: 56px;
+      position: relative; z-index: 2;
+    }
+
+    @media (max-width: 600px) {
+      .polaroid-card { width: 144px; padding: 10px 10px 44px; }
+      .polaroid-caption { font-size: 16px; }
+      .polaroid-grid { gap: 24px 16px; max-width: 340px; }
+    }
+
+    /* keep old nav button styles for any remaining usage */
+    .gallery-nav {
+      display: flex; justify-content: center; gap: 14px;
+      padding: 24px 24px 0;
+    }
+    .gallery-nav button {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid var(--divider); background: transparent;
+      color: var(--cream); cursor: pointer; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .25s;
+    }
+    .gallery-nav button:hover { background: var(--cream); color: var(--bg-dark); }
+
+
+    /* ============================
+       RSVP
+    ============================ */
+    .rsvp-section {
+      position: relative;
+      min-height: 480px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 96px 24px; text-align: center;
+      overflow: hidden;
+    }
+    .rsvp-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      opacity: 0.22;
+    }
+    .rsvp-inner { position: relative; z-index: 2; }
+    .rsvp-pre {
+      font-family: 'Cormorant', serif; font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream-50); margin-bottom: 6px;
+    }
+    .rsvp-title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(72px, 18vw, 128px);
+      color: var(--cream); line-height: 0.88;
+      font-style: italic; margin-bottom: 40px;
+    }
+    .rsvp-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #25D366; color: #fff;
+      padding: 16px 34px; border-radius: 8px;
+      font-family: 'Cormorant', serif;
+      font-size: 20px; font-weight: 600; letter-spacing: 0.04em;
+      transition: all .3s;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.3);
+    }
+    .rsvp-btn:hover { background: #1da851; transform: translateY(-2px); }
+
+
+    /* ============================
+       THINGS TO KNOW
+    ============================ */
+    .things-section {
+      background: var(--bg-mid);
+      padding: 88px 24px;
+    }
+    .things-header { text-align: center; margin-bottom: 52px; }
+    .things-sub {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(15px, 3.2vw, 19px);
+      color: var(--cream-50); max-width: 400px;
+      margin: 14px auto 0; line-height: 1.65;
+    }
+    .things-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 48px 32px; max-width: 540px; margin: 0 auto;
+    }
+    @media (max-width: 420px) { .things-grid { grid-template-columns: 1fr; max-width: 260px; } }
+    .thing-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .thing-icon { height: 52px; width: auto; object-fit: contain; }
+    .thing-label {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(15px, 3.8vw, 18px);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+    .thing-desc {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(14px, 3.4vw, 16px);
+      font-weight: 500;
+      color: rgba(243,236,186,0.85);
+      line-height: 1.65;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+
+    /* ============================
+       INSTAGRAM
+    ============================ */
+    .insta-section { background: var(--bg-dark); padding: 72px 24px; text-align: center; }
+    .insta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 30px; border: 1px solid var(--divider);
+      border-radius: 8px; color: var(--cream);
+      font-family: 'Cormorant', serif; font-size: 18px;
+      letter-spacing: 0.04em; margin-top: 22px;
+      transition: all .3s;
+    }
+    .insta-btn:hover { background: var(--cream); color: var(--bg-dark); }
+
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: var(--bg-mid);
+      border-top: 1px solid var(--divider);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .footer-names { font-family: 'Cormorant Upright', serif; font-size: 30px; color: var(--cream); font-style: italic; }
+    .footer-date { font-family: 'Cormorant', serif; font-size: 14px; letter-spacing: 0.2em; color: var(--cream-50); text-transform: uppercase; }
+    .footer-venue { font-family: 'Cormorant', serif; font-size: 13px; letter-spacing: 0.14em; color: var(--cream-20); text-transform: uppercase; margin-top: 6px; }
+
+
+    /* ============================
+       SCROLL REVEAL
+    ============================ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .85s ease, transform .85s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.12s; }
+    .d2 { transition-delay: 0.24s; }
+    .d3 { transition-delay: 0.38s; }
+  </style>
+</head>
+<body>
+
+  <!-- MUSIC BUTTON -->
+  <button id="musicBtn" aria-label="Toggle music" onclick="toggleMusic()">
+    <svg class="play-icon"  width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5.379 1.292C4.968 1.033 4.449 1.017 4.023 1.251 3.598 1.486 3.334 1.933 3.333 2.419L3.333 13.581C3.334 14.067 3.598 14.514 4.023 14.749 4.449 14.983 4.968 14.967 5.379 14.708L14.215 9.127C14.602 8.883 14.836 8.457 14.836 8 14.836 7.543 14.602 7.117 14.215 6.873Z" fill="white"/></svg>
+    <svg class="pause-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="4" height="12" rx="1" fill="white"/><rect x="10" y="2" width="4" height="12" rx="1" fill="white"/></svg>
+    <audio id="bgMusic" loop preload="none">
+      <!-- Add music: <source src="music.mp3" type="audio/mpeg"> -->
+    </audio>
+  </button>
+
+
+  <!-- ==============================
+       HERO
+  ============================== -->
+  <section class="hero">
+    <!-- Palace background -->
+    <!--
+      hero-sky-mobile.png (1024×1536 portrait) is the full-scene image:
+      sky → palace → road/courtyard all visible from top to bottom.
+      We use it on both desktop and mobile; object-position shifts it
+      so the road stays visible at the bottom of the viewport.
+    -->
+    <img class="hero-palace" src="images/hero-sky-mobile.png" alt="" fetchpriority="high">
+
+    <!-- Gradient shade -->
+    <div class="hero-shade-top"></div>
+
+    <!-- Vintage car — animates driving in from left -->
+    <img class="hero-car" src="images/hero-car.png" alt="" loading="eager">
+
+    <!-- Couple names — animate in with rotation -->
+    <div class="hero-names">
+      <h3 class="hero-groom">SAI</h3>
+      <p class="hero-weds">WEDS</p>
+      <h3 class="hero-bride">PREETIKA</h3>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       COUNTDOWN
+  ============================== -->
+  <section class="countdown-section">
+    <p class="countdown-eyebrow reveal">— Save the Date —</p>
+    <h2 class="countdown-title reveal">Until We Say I Do</h2>
+    <p class="countdown-date-display reveal d1">29 April 2026 &nbsp;·&nbsp; 6:15 PM</p>
+    <div class="countdown-rule reveal d1"></div>
+    <div class="countdown-blocks reveal d2">
+      <div class="countdown-block">
+        <div class="countdown-num" id="cd-days">00</div>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <div class="countdown-num" id="cd-hours">00</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <div class="countdown-num" id="cd-mins">00</div>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-block">
+        <div class="countdown-num" id="cd-secs">00</div>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       GREEN SECTION (Invite + Events)
+       Single teal-green background image spans both
+  ============================== -->
+  <div class="green-section">
+    <img class="green-bg" src="images/invite-bg.png" alt="" loading="lazy">
+
+    <!-- INVITE TEXT -->
+    <div class="invite-inner">
+      <p class="mantra">ॐ श्री गणेशाय नम</p>
+
+      <img class="ganesha-img" src="images/ganesha.png" alt="Lord Ganesha" loading="lazy">
+
+      <p class="invite-text">With the blessings of</p>
+      <p class="invite-names">Yachamaneni Mallikarjunarao &amp; Padma</p>
+
+      <div class="orn"><span class="orn-amp">&amp;</span></div>
+
+      <p class="invite-names">Kamble Ramesh &amp; Aruna</p>
+
+      <div class="rule"></div>
+
+      <p class="invite-word">INVITE</p>
+
+      <div class="rule"></div>
+
+      <p class="invite-sub">You to join us in the wedding celebrations of</p>
+
+      <div class="couple-name-block">
+        <span class="c-name">Sai</span>
+        <span class="c-amp">&amp;</span>
+        <span class="c-name">Preetika</span>
+      </div>
+
+      <div class="parents-block">
+        <p class="bride-of">
+          <span class="bride-of-label">Son of</span><br>
+          Yachamaneni Mallikarjunarao &amp; Padma
+        </p>
+        <span class="parents-amp">&amp;</span>
+        <p class="bride-of">
+          <span class="bride-of-label">Daughter of</span><br>
+          Kamble Ramesh &amp; Aruna
+        </p>
+      </div>
+
+      <div class="rule"></div>
+      <p class="invite-sub">On the following events</p>
+    </div>
+
+    <!-- EVENTS GRID -->
+    <div class="events-inner">
+      <div class="events-grid">
+
+        <!-- MEHENDI -->
+        <div class="event-card">
+          <img class="card-flower-tr" src="images/flower2.png" alt="">
+          <img class="card-flower-bl" src="images/flower2.png" alt="">
+          <div class="card-oval">
+            <img class="card-border-overlay" src="images/event-border.png" alt="">
+            <div class="card-inner">
+              <p class="ev-name">Mehendi</p>
+              <div class="card-inner-rule"></div>
+              <p class="ev-date">Monday<br>27th April 2026</p>
+              <p class="ev-time">12:00 PM Onwards</p>
+              <p class="ev-venue">Surya Lawns, Nanded</p>
+              <a class="ev-link" href="https://www.google.com/maps/search/?api=1&query=Surya+Lawns+Taroda+BK+Nanded" target="_blank" rel="noopener">See the route</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HALDI -->
+        <div class="event-card">
+          <img class="card-flower-tr" src="images/flower2.png" alt="">
+          <img class="card-flower-bl" src="images/flower2.png" alt="">
+          <div class="card-oval">
+            <img class="card-border-overlay" src="images/event-border.png" alt="">
+            <div class="card-inner">
+              <p class="ev-name">Haldi</p>
+              <div class="card-inner-rule"></div>
+              <p class="ev-date">Tuesday<br>28th April 2026</p>
+              <p class="ev-time">9:00 PM – 11:00 PM</p>
+              <p class="ev-venue">Surya Lawns, Nanded</p>
+              <a class="ev-link" href="https://www.google.com/maps/search/?api=1&query=Surya+Lawns+Taroda+BK+Nanded" target="_blank" rel="noopener">See the route</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SANGEET -->
+        <div class="event-card">
+          <img class="card-flower-tr" src="images/flower2.png" alt="">
+          <img class="card-flower-bl" src="images/flower2.png" alt="">
+          <div class="card-oval">
+            <img class="card-border-overlay" src="images/event-border.png" alt="">
+            <div class="card-inner">
+              <p class="ev-name">Sangeet</p>
+              <div class="card-inner-rule"></div>
+              <p class="ev-date">Tuesday<br>28th April 2026</p>
+              <p class="ev-time">5:00 PM – 9:00 PM</p>
+              <p class="ev-venue">Surya Lawns, Nanded</p>
+              <a class="ev-link" href="https://www.google.com/maps/search/?api=1&query=Surya+Lawns+Taroda+BK+Nanded" target="_blank" rel="noopener">See the route</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHAADI -->
+        <div class="event-card">
+          <img class="card-flower-tr" src="images/flower2.png" alt="">
+          <img class="card-flower-bl" src="images/flower2.png" alt="">
+          <div class="card-oval">
+            <img class="card-border-overlay" src="images/event-border.png" alt="">
+            <div class="card-inner">
+              <p class="ev-name">Shaadi</p>
+              <div class="card-inner-rule"></div>
+              <p class="ev-date">Wednesday<br>29th April 2026</p>
+              <p class="ev-time">6:15 PM Onwards</p>
+              <p class="ev-venue">Surya Lawns, Nanded</p>
+              <a class="ev-link" href="https://www.google.com/maps/search/?api=1&query=Surya+Lawns+Taroda+BK+Nanded" target="_blank" rel="noopener">See the route</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end .green-section -->
+
+
+  <!-- ==============================
+       VENUE / MAP
+  ============================== -->
+  <section class="venue-section">
+    <p class="sec-label reveal">Venue</p>
+    <h2 class="sec-title reveal d1">Surya Lawns</h2>
+    <p class="venue-addr reveal d2">Near Deshmukh Nagri<br>Taroda BK, Nanded</p>
+    <a class="map-btn reveal d3"
+       href="https://www.google.com/maps/search/?api=1&query=Surya+Lawns+Taroda+BK+Nanded"
+       target="_blank" rel="noopener">
+      Click to open the map
+    </a>
+  </section>
+
+
+  <!-- ==============================
+       COUPLE
+  ============================== -->
+  <section class="couple-section">
+    <p class="couple-label">Meet The</p>
+    <h2 class="couple-heading">Bride &amp;<br>Groom</h2>
+    <div class="couple-rule"></div>
+    <p class="couple-msg">
+      We are both so delighted that you are able to join us in celebrating what we hope will be one of the happiest days of our lives. The affection shown to us by so many people has been incredibly moving, and we take this opportunity to thank everyone most sincerely for their kindness. We are looking forward to see you at the wedding.
+    </p>
+    <div class="couple-photo">
+      <img src="WhatsApp Image 2026-04-17 at 15.14.03.jpeg" alt="Sai &amp; Preetika" loading="lazy">
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       PHOTO GALLERY
+  ============================== -->
+  <!-- ==============================
+       POLAROID GALLERY
+  ============================== -->
+  <section class="polaroid-section">
+    <div class="polaroid-noise"></div>
+
+    <div class="polaroid-header reveal">
+      <p class="sec-label">Our</p>
+      <h2 class="sec-title">Story</h2>
+    </div>
+
+    <div class="polaroid-grid" id="polaroidGrid">
+
+      <div class="polaroid-card" data-rot="-6">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.16.jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Together ♡</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="4">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.16 (1).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Our Journey</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="-3">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.16 (2).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Always</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="7">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.17.jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Just Us</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="-5">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.17 (1).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Memories</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="3">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.18.jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Forever</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="-8">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.18 (1).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Best Day</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="5">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.18 (2).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Love</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="-4">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.19.jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Timeless</p>
+      </div>
+
+      <div class="polaroid-card" data-rot="6">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.19 (1).jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Us ♡</p>
+      </div>
+      <div class="polaroid-card" data-rot="-2">
+        <div class="polaroid-img-wrap">
+          <img src="photos/WhatsApp Image 2026-04-16 at 17.55.15.jpeg" alt="" loading="lazy">
+        </div>
+        <p class="polaroid-caption">Just Us ♡</p>
+      </div>
+
+    </div>
+
+    <p class="polaroid-hint">hover to lift · scroll to explore</p>
+  </section>
+
+
+  <!-- ==============================
+       RSVP
+  ============================== -->
+  <section class="rsvp-section">
+    <img class="rsvp-bg" src="images/rsvp-bg.png" alt="" loading="lazy">
+    <div class="rsvp-inner">
+      <p class="rsvp-pre">Please</p>
+      <p class="rsvp-title">RSVP</p>
+      <!-- Replace 91XXXXXXXXXX with real WhatsApp number -->
+      <a class="rsvp-btn"
+         href="https://wa.me/91XXXXXXXXXX?text=Hi!%20We%20would%20like%20to%20RSVP%20for%20Sai%20%26%20Preetika's%20wedding%20on%2029th%20April%202026."
+         target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Message on WhatsApp
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       THINGS TO KNOW
+  ============================== -->
+  <section class="things-section">
+    <div class="things-header">
+      <p class="sec-label reveal">Things to</p>
+      <h2 class="sec-title reveal d1">know</h2>
+      <p class="things-sub reveal d2">To help you feel at ease and enjoy every moment of the celebrations.</p>
+    </div>
+    <div class="things-grid">
+      <div class="thing-item">
+        <img class="thing-icon" src="images/icon-hashtag.png" alt="">
+        <p class="thing-label">Hashtag</p>
+        <p class="thing-desc">Use #SaiWeedsPreetika when posting on social media</p>
+      </div>
+      <div class="thing-item">
+        <img class="thing-icon" src="images/icon-weather.png" alt="">
+        <p class="thing-label">Weather</p>
+        <p class="thing-desc">Late April — warm evenings in Nanded</p>
+      </div>
+      <div class="thing-item">
+        <img class="thing-icon" src="images/icon-staff.png" alt="">
+        <p class="thing-label">Stay</p>
+        <p class="thing-desc">Nearby accommodation available — contact us for details</p>
+      </div>
+      <div class="thing-item">
+        <img class="thing-icon" src="images/icon-parking.png" alt="">
+        <p class="thing-label">Parking</p>
+        <p class="thing-desc">Parking available at the venue for all guests</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       INSTAGRAM
+  ============================== -->
+  <section class="insta-section">
+    <div>
+      <p class="sec-label">Follow</p>
+      <h2 class="sec-title">the action</h2>
+    </div>
+    <!-- Replace # with your Instagram URL -->
+    <a class="insta-btn" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+      </svg>
+      Open Instagram Page
+    </a>
+  </section>
+
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+  <footer>
+    <p class="footer-names">Sai &amp; Preetika</p>
+    <p class="footer-date">29 · April · 2026</p>
+    <p class="footer-venue">Surya Lawns · Nanded</p>
+  </footer>
+
+
+  <style>
+    /* Pre-animation states for GSAP-driven elements */
+    /* Couple section — GSAP owns these, hide until it fires */
+    .couple-label,
+    .couple-heading,
+    .couple-rule,
+    .couple-msg,
+    .couple-photo { opacity: 0; }
+
+    /* Things grid — GSAP owns these */
+    .thing-item { opacity: 0; }
+
+    /* Instagram — GSAP owns these */
+    .insta-section .sec-label,
+    .insta-section .sec-title,
+    .insta-section .insta-btn { opacity: 0; }
+
+    /* Gallery items */
+    /* polaroid cards start invisible — GSAP animates them in */
+    .polaroid-card { opacity: 0; }
+
+    /* RSVP */
+    .rsvp-pre, .rsvp-title, .rsvp-btn { opacity: 0; }
+
+    /* Invite inner elements */
+    .invite-inner > *,
+    .invite-inner .couple-name-block > * { will-change: transform, opacity; }
+  </style>
+
+  <script>
+    /* MUSIC */
+    function toggleMusic() {
+      const a = document.getElementById('bgMusic');
+      const b = document.getElementById('musicBtn');
+      if (!a.querySelector('source') && !a.src) return;
+      if (a.paused) { a.play().then(() => b.classList.add('playing')).catch(()=>{}); }
+      else { a.pause(); b.classList.remove('playing'); }
+    }
+
+    /* SCROLL REVEAL */
+    const revealIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+    /* EVENT CARD REVEAL */
+    const cardIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.event-card').forEach(el => cardIO.observe(el));
+
+
+    /* =====================================================
+       GSAP SCROLL-DRIVEN CAR ANIMATION (ScrollTrigger)
+       Phase 1 – CSS keyframe: car drives in from left on page load
+       Phase 2 – GSAP ScrollTrigger: hero pins; car drives forward
+                 into the distance (shrinks toward vanishing point)
+                 as user scrolls; reverses on scroll-back (scrub).
+    ===================================================== */
+    (function() {
+      const car  = document.querySelector('.hero-car');
+      const hero = document.querySelector('.hero');
+      if (!car || !hero) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      let carST = null;  /* holds the ScrollTrigger instance so we can kill/rebuild it */
+
+      function buildScrollCar() {
+        /* Kill any existing ScrollTrigger (safe if null) */
+        if (carST) { carST.kill(); carST = null; }
+
+        /* Stop CSS animation; GSAP owns the transform from here */
+        car.style.animation = 'none';
+
+        gsap.set(car, { xPercent: -50, x: 0, y: 0, scale: 1, opacity: 1 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: '+=900',
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+          }
+        });
+
+        tl.to(car, {
+          x: () => window.innerWidth * 1.1,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'power1.inOut',
+        });
+
+        carST = tl.scrollTrigger;
+      }
+
+      /* Normal startup: wait for CSS drive-in to finish */
+      car.addEventListener('animationend', buildScrollCar, { once: true });
+
+      /* Fallback if animationend never fires */
+      setTimeout(buildScrollCar, 2900);
+
+      /* bfcache restore (laptop sleep/wake, tab restore) — persisted = true */
+      window.addEventListener('pageshow', function(e) {
+        if (e.persisted) {
+          setTimeout(function() {
+            buildScrollCar();
+            ScrollTrigger.refresh(true);
+          }, 150);
+        }
+      });
+
+      /* Tab visibility (covers cases bfcache misses) */
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible' && carST) {
+          ScrollTrigger.refresh(true);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    /* ============================================================
+       GSAP SCROLL ANIMATIONS
+       Adds scroll-triggered entrances to all major sections that
+       previously had no animation or only basic CSS reveals.
+    ============================================================ */
+    (function() {
+      if (typeof gsap === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ── Helper: staggered fade-up ── */
+      function revealGroup(targets, triggerEl, opts) {
+        gsap.fromTo(targets, {
+          opacity: 0, y: opts.y ?? 40
+        }, {
+          opacity: 1, y: 0,
+          duration: opts.duration ?? 0.9,
+          stagger: opts.stagger ?? 0.12,
+          ease: opts.ease ?? 'power3.out',
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: opts.start ?? 'top 82%',
+            toggleActions: 'play none none none',
+          }
+        });
+      }
+
+      /* ── 1. INVITE TEXT BLOCK ── */
+      const inviteEl = document.querySelector('.invite-inner');
+      if (inviteEl) {
+        const textNodes = inviteEl.querySelectorAll(
+          '.mantra, .ganesha-img, .invite-text, .invite-names, .orn, .rule, .invite-word, .invite-sub, .couple-name-block, .parents-block'
+        );
+        gsap.fromTo(textNodes, {
+          opacity: 0, y: 36, filter: 'blur(3px)'
+        }, {
+          opacity: 1, y: 0, filter: 'blur(0px)',
+          duration: 0.85, stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: inviteEl, start: 'top 78%', toggleActions: 'play none none none' }
+        });
+      }
+
+      /* ── 2. COUPLE SECTION ── */
+      const coupleSection = document.querySelector('.couple-section');
+      if (coupleSection) {
+        /* Heading crashes in from top */
+        gsap.fromTo('.couple-heading', {
+          opacity: 0, y: -50, skewY: -4
+        }, {
+          opacity: 1, y: 0, skewY: 0,
+          duration: 1.0, ease: 'power3.out',
+          scrollTrigger: { trigger: coupleSection, start: 'top 78%', toggleActions: 'play none none none' }
+        });
+
+        /* Message fades up */
+        gsap.fromTo('.couple-msg', {
+          opacity: 0, y: 28
+        }, {
+          opacity: 1, y: 0,
+          duration: 0.9, delay: 0.2, ease: 'power2.out',
+          scrollTrigger: { trigger: coupleSection, start: 'top 78%', toggleActions: 'play none none none' }
+        });
+
+        /* Photo reveals with a gentle scale */
+        gsap.fromTo('.couple-photo', {
+          opacity: 0, scale: 0.88, y: 40
+        }, {
+          opacity: 1, scale: 1, y: 0,
+          duration: 1.1, delay: 0.35, ease: 'power3.out',
+          scrollTrigger: { trigger: coupleSection, start: 'top 78%', toggleActions: 'play none none none' }
+        });
+      }
+
+      /* ── 3. POLAROID GALLERY — scattered fly-in + hover lift ── */
+      const polaroids = document.querySelectorAll('.polaroid-card');
+      if (polaroids.length) {
+        const rots = [-6, 4, -3, 7, -5, 3, -8, 5, -4, 6];
+
+        /* Store target rotation on each card for hover restoration */
+        polaroids.forEach((card, i) => {
+          card._rot = rots[i] || 0;
+
+          /* Hover: lift and straighten */
+          card.addEventListener('mouseenter', () => {
+            gsap.to(card, {
+              y: -24, rotation: 0, scale: 1.07,
+              zIndex: 30, duration: 0.38,
+              ease: 'back.out(1.6)',
+              overwrite: 'auto',
+            });
+          });
+
+          /* Hover out: return to natural tilt */
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+              y: 0, rotation: card._rot, scale: 1,
+              zIndex: i + 1, duration: 0.45,
+              ease: 'back.out(1.2)',
+              overwrite: 'auto',
+            });
+          });
+        });
+
+        /* Entrance: cards scatter in from different directions */
+        gsap.fromTo(polaroids,
+          {
+            opacity: 0,
+            scale: 0.72,
+            y: (i) => (i % 3 === 0 ? 90 : i % 3 === 1 ? -70 : 60),
+            x: (i) => (i % 4 === 0 ? -50 : i % 4 === 1 ? 50 : i % 4 === 2 ? -30 : 30),
+            rotation: (i) => rots[i] + (i % 2 === 0 ? 22 : -22),
+          },
+          {
+            opacity: 1, scale: 1, y: 0, x: 0,
+            rotation: (i) => rots[i],
+            duration: 1.0,
+            stagger: { each: 0.08, from: 'center' },
+            ease: 'back.out(1.5)',
+            scrollTrigger: {
+              trigger: '.polaroid-section',
+              start: 'top 92%',
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+
+        /* Recalculate trigger positions after images load and pin spacer settles */
+        window.addEventListener('load', () => ScrollTrigger.refresh());
+        setTimeout(() => ScrollTrigger.refresh(), 500);
+      }
+
+      /* ── 4. RSVP SECTION ── */
+      const rsvpInner = document.querySelector('.rsvp-inner');
+      if (rsvpInner) {
+        gsap.fromTo('.rsvp-pre', {
+          opacity: 0, y: 20, letterSpacing: '0.44em'
+        }, {
+          opacity: 1, y: 0, letterSpacing: '0.22em',
+          duration: 0.7, ease: 'power2.out',
+          scrollTrigger: { trigger: rsvpInner, start: 'top 80%', toggleActions: 'play none none none' }
+        });
+        gsap.fromTo('.rsvp-title', {
+          opacity: 0, scale: 0.78, y: 30
+        }, {
+          opacity: 1, scale: 1, y: 0,
+          duration: 1.0, delay: 0.1, ease: 'back.out(1.2)',
+          scrollTrigger: { trigger: rsvpInner, start: 'top 80%', toggleActions: 'play none none none' }
+        });
+        gsap.fromTo('.rsvp-btn', {
+          opacity: 0, y: 24
+        }, {
+          opacity: 1, y: 0,
+          duration: 0.8, delay: 0.35, ease: 'power2.out',
+          scrollTrigger: { trigger: rsvpInner, start: 'top 80%', toggleActions: 'play none none none' }
+        });
+      }
+
+      /* ── 5. THINGS-TO-KNOW ITEMS — icon + text stagger ── */
+      const thingItems = document.querySelectorAll('.thing-item');
+      if (thingItems.length) {
+        gsap.fromTo(thingItems, {
+          opacity: 0, y: 50, scale: 0.94
+        }, {
+          opacity: 1, y: 0, scale: 1,
+          duration: 0.85, stagger: 0.13,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: document.querySelector('.things-grid'),
+            start: 'top 82%',
+            toggleActions: 'play none none none',
+          }
+        });
+      }
+
+      /* ── 6. VENUE SECTION — subtle parallax on venue image ── */
+      const venueImg = document.querySelector('.venue-img-wrap');
+      if (venueImg) {
+        gsap.fromTo(venueImg, {
+          opacity: 0, y: 50, scale: 0.95
+        }, {
+          opacity: 1, y: 0, scale: 1,
+          duration: 1.0, ease: 'power3.out',
+          scrollTrigger: { trigger: venueImg, start: 'top 85%', toggleActions: 'play none none none' }
+        });
+      }
+
+      /* ── 7. FOOTER — gentle wipe up ── */
+      const footer = document.querySelector('footer');
+      if (footer) {
+        gsap.fromTo(footer.children, {
+          opacity: 0, y: 20
+        }, {
+          opacity: 1, y: 0,
+          duration: 0.7, stagger: 0.1, ease: 'power2.out',
+          scrollTrigger: { trigger: footer, start: 'top 92%', toggleActions: 'play none none none' }
+        });
+      }
+
+      /* ── 8. COUNTDOWN BLOCKS — pop-in on first view ── */
+      const cdBlocks = document.querySelectorAll('.countdown-block, .countdown-sep');
+      if (cdBlocks.length) {
+        gsap.fromTo(cdBlocks, {
+          opacity: 0, scale: 0.7, y: 20
+        }, {
+          opacity: 1, scale: 1, y: 0,
+          duration: 0.65, stagger: 0.08,
+          ease: 'back.out(1.4)',
+          scrollTrigger: {
+            trigger: document.querySelector('.countdown-blocks'),
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          }
+        });
+      }
+
+      /* ── 9. INSTAGRAM SECTION ── */
+      revealGroup(
+        ['.insta-section .sec-label', '.insta-section .sec-title', '.insta-section .insta-btn'],
+        '.insta-section',
+        { stagger: 0.15 }
+      );
+
+    })();
+  </script>
+
+  <script>
+    /* ── Live Countdown to 29 April 2026 18:15 ── */
+    (function() {
+      const TARGET = new Date('2026-04-29T18:15:00');
+      const daysEl  = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl  = document.getElementById('cd-mins');
+      const secsEl  = document.getElementById('cd-secs');
+
+      function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+      function tick() {
+        const diff = TARGET - Date.now();
+        if (diff <= 0) {
+          [daysEl, hoursEl, minsEl, secsEl].forEach(el => el && (el.textContent = '00'));
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000)  /   60000);
+        const s = Math.floor((diff % 60000)    /    1000);
+
+        if (daysEl)  daysEl.textContent  = pad(d);
+        if (hoursEl) hoursEl.textContent = pad(h);
+        if (minsEl)  minsEl.textContent  = pad(m);
+        if (secsEl) {
+          secsEl.textContent = pad(s);
+          secsEl.classList.remove('tick');
+          void secsEl.offsetWidth; /* reflow to restart transition */
+          secsEl.classList.add('tick');
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
